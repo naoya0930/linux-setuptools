@@ -1,0 +1,41 @@
+# === カラーコード定義 ===
+RED='\[\e[31m\]'
+GREEN='\[\e[32m\]'
+YELLOW='\[\e[33m\]'
+BLUE='\[\e[34m\]'
+MAGENTA='\[\e[35m\]'
+CYAN='\[\e[36m\]'
+WHITE='\[\e[37m\]'
+RESET='\[\e[0m\]'
+
+# === プロンプトの色付き設定 ===
+# 例: [ユーザー@ホスト カレントディレクトリ]$
+PS1="${BLUE}[\u@\h \w]${RESET}\$ "
+
+# === コマンド入力後にラインを引く ===
+# プロンプトの表示前に呼ばれる関数
+preexec() {
+    echo -e "${CYAN}--------------------${RESET}"
+}
+
+# コマンド実行後に preexec を呼ぶための DEBUG トラップ
+trap 'preexec' DEBUG
+
+# === 入力中のコマンドの色を変更 ===
+# Readlineの設定を.bashrcに含める
+if [ -f ~/.inputrc ]; then
+    export INPUTRC=~/.inputrc
+else
+    cat << 'EOF' > ~/.inputrc
+# 入力中のコマンドの色設定
+set colored-stats on
+set completion-ignore-case on
+set show-all-if-ambiguous on
+"\C-p": previous-history
+"\C-n": next-history
+# 入力中の文字色（例: 黄色）
+set input-meta on
+set output-meta on
+set convert-meta off
+EOF
+fi
